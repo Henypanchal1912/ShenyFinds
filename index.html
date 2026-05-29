@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShenyFinds – Curated Amazon Picks</title>
+  <meta name="description" content="Hand-picked products by ShenyFinds. Real reviews, honest pros & cons, and the best Amazon deals curated just for you." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f0eb; --white: #fffcf8; --forest: #1e4035; --forest2: #2a5447;
+      --sage: #4a7c68; --mint: #7fb5a0; --peach: #f2a07a; --coral: #e8705a;
+      --gold: #d4a855; --ink: #1a2820; --muted: #6e8a7e; --card: #ffffff;
+      --shadow: 0 4px 28px rgba(30,64,53,0.10); --shadow-h: 0 16px 48px rgba(30,64,53,0.20); --r: 18px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--ink); overflow-x: hidden; }
+    header { background: var(--forest); position: sticky; top: 0; z-index: 100; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; height: 70px; box-shadow: 0 3px 24px rgba(0,0,0,0.22); }
+    .logo-wrap { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-img { height: 52px; width: 52px; object-fit: contain; opacity: 0.92; }
+    .logo-text { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; color: #fff; letter-spacing: 0.5px; }
+    .logo-text span { color: var(--mint); font-style: italic; }
+    .header-right { display: flex; align-items: center; gap: 12px; }
+    .header-tag { font-size: 0.68rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--mint); font-weight: 400; border: 1px solid rgba(127,181,160,0.35); padding: 5px 12px; border-radius: 100px; }
+    .admin-btn { display: inline-flex; align-items: center; gap: 6px; background: rgba(127,181,160,0.15); border: 1px solid rgba(127,181,160,0.3); color: var(--mint); font-family: 'Outfit', sans-serif; font-size: 0.72rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; padding: 7px 14px; border-radius: 100px; text-decoration: none; transition: all 0.22s; }
+    .admin-btn:hover { background: rgba(127,181,160,0.28); color: #fff; }
+    .hero { background: linear-gradient(150deg, var(--forest) 0%, var(--forest2) 45%, #1a5c44 100%); padding: 80px 24px 90px; text-align: center; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 60% at 50% 110%, rgba(127,181,160,0.18) 0%, transparent 70%); }
+    .hero-logo-big { width: 120px; height: 120px; object-fit: contain; filter: brightness(0) invert(1); opacity: 0.88; margin: 0 auto 20px; display: block; position: relative; animation: floatLogo 4s ease-in-out infinite; }
+    @keyframes floatLogo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .hero-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(127,181,160,0.18); border: 1px solid rgba(127,181,160,0.35); color: var(--mint); font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; padding: 6px 16px; border-radius: 100px; margin-bottom: 22px; position: relative; }
+    .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.4rem, 6vw, 4.2rem); color: #fff; line-height: 1.1; position: relative; margin-bottom: 18px; }
+    .hero h1 em { font-style: italic; color: var(--peach); }
+    .hero p { color: rgba(255,255,255,0.72); font-size: 1rem; max-width: 500px; margin: 0 auto 36px; font-weight: 300; line-height: 1.75; position: relative; }
+    .hero-stats { display: flex; justify-content: center; gap: 48px; position: relative; flex-wrap: wrap; }
+    .stat { text-align: center; }
+    .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--peach); display: block; line-height: 1; }
+    .stat-label { font-size: 0.7rem; color: var(--mint); letter-spacing: 2px; text-transform: uppercase; font-weight: 300; }
+    .filters-wrap { background: var(--white); border-bottom: 1px solid rgba(74,124,104,0.15); padding: 14px 24px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .filters { display: flex; gap: 8px; width: max-content; margin: 0 auto; }
+    .filter-btn { border: 1.5px solid rgba(74,124,104,0.3); background: transparent; color: var(--muted); font-family: 'Outfit', sans-serif; font-size: 0.8rem; font-weight: 500; padding: 8px 20px; border-radius: 100px; cursor: pointer; transition: all 0.22s; white-space: nowrap; }
+    .filter-btn:hover { border-color: var(--sage); color: var(--sage); background: rgba(74,124,104,0.06); }
+    .filter-btn.active { background: var(--forest); border-color: var(--forest); color: #fff; }
+    .loading-bar { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 60px 24px; color: var(--muted); font-size: 0.9rem; grid-column: 1 / -1; }
+    .spinner { width: 24px; height: 24px; border: 2.5px solid rgba(74,124,104,0.2); border-top-color: var(--sage); border-radius: 50%; animation: spin 0.75s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .catalog-section { max-width: 1200px; margin: 0 auto; padding: 40px 20px 80px; }
+    .section-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 28px; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--forest); }
+    .product-count { font-size: 0.78rem; color: var(--muted); letter-spacing: 1px; }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); gap: 24px; }
+    .product-card { background: var(--card); border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); transition: transform 0.25s ease, box-shadow 0.25s ease; display: flex; flex-direction: column; position: relative; animation: fadeUp 0.4s ease both; }
+    .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-h); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .card-badge { position: absolute; top: 14px; left: 14px; z-index: 2; font-size: 0.62rem; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; padding: 4px 10px; border-radius: 6px; }
+    .badge-top { background: var(--forest); color: #fff; }
+    .badge-deal { background: var(--coral); color: #fff; }
+    .badge-new { background: var(--sage); color: #fff; }
+    .card-img { width: 100%; aspect-ratio: 4/3; background: linear-gradient(135deg, #e8f2ee, #f5ede6); display: flex; align-items: center; justify-content: center; font-size: 3.8rem; flex-shrink: 0; position: relative; overflow: hidden; }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+    .product-card:hover .card-img img { transform: scale(1.04); }
+    .card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    .card-category { font-size: 0.65rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--sage); font-weight: 600; }
+    .card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--forest); line-height: 1.3; }
+    .card-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.65; flex: 1; }
+    .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.76rem; }
+    .pros { background: #eef7f2; border-radius: 10px; padding: 10px 12px; }
+    .cons { background: #fdf0ee; border-radius: 10px; padding: 10px 12px; }
+    .pros-label { color: #2a7a5e; font-weight: 600; margin-bottom: 5px; font-size: 0.66rem; letter-spacing: 1.2px; text-transform: uppercase; }
+    .cons-label { color: #b84a2e; font-weight: 600; margin-bottom: 5px; font-size: 0.66rem; letter-spacing: 1.2px; text-transform: uppercase; }
+    .pros ul, .cons ul { list-style: none; }
+    .pros li::before { content: '✓ '; color: #2a7a5e; font-weight: 700; }
+    .cons li::before { content: '✕ '; color: #b84a2e; font-weight: 700; }
+    .pros li, .cons li { color: var(--ink); line-height: 1.6; }
+    .rating { display: flex; align-items: center; gap: 6px; }
+    .stars { color: var(--gold); font-size: 0.9rem; letter-spacing: 1px; }
+    .rating-text { font-size: 0.76rem; color: var(--muted); }
+    .card-price { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; color: var(--forest); }
+    .price-note { font-size: 0.7rem; color: var(--muted); font-family: 'Outfit', sans-serif; font-weight: 300; }
+    .buy-btn { display: block; width: 100%; background: linear-gradient(135deg, var(--forest), var(--forest2)); color: #fff; text-align: center; padding: 14px; border-radius: 11px; font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; text-decoration: none; margin-top: auto; cursor: pointer; border: none; transition: all 0.22s; }
+    .buy-btn:hover { background: linear-gradient(135deg, var(--sage), var(--forest)); box-shadow: 0 6px 20px rgba(30,64,53,0.3); }
+    .buy-btn::after { content: ' →'; }
+    .empty-state { grid-column: 1 / -1; background: var(--card); border-radius: var(--r); padding: 72px 24px; text-align: center; border: 1.5px dashed rgba(74,124,104,0.25); }
+    .empty-icon { font-size: 3.5rem; margin-bottom: 16px; animation: floatLogo 3s ease-in-out infinite; }
+    .empty-state h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--forest); margin-bottom: 8px; }
+    .empty-state p { color: var(--muted); font-size: 0.9rem; font-weight: 300; margin-bottom: 24px; }
+    .empty-state a { display: inline-block; background: linear-gradient(135deg, var(--forest), var(--forest2)); color: #fff; font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; text-decoration: none; padding: 13px 28px; border-radius: 100px; transition: all 0.22s; }
+    .empty-state a:hover { background: linear-gradient(135deg, var(--sage), var(--forest)); }
+    .empty-state a::after { content: ' →'; }
+    footer { background: var(--forest); color: rgba(255,255,255,0.75); text-align: center; padding: 48px 24px; }
+    .footer-logo-img { height: 80px; filter: brightness(0) invert(1); opacity: 0.85; margin-bottom: 12px; }
+    footer p { font-size: 0.8rem; line-height: 1.8; max-width: 520px; margin: 0 auto 16px; }
+    .affiliate-notice { font-size: 0.7rem; background: rgba(255,255,255,0.07); border-radius: 10px; padding: 12px 18px; max-width: 500px; margin: 0 auto; color: rgba(255,255,255,0.5); }
+    .hidden { display: none !important; }
+    @media (max-width: 600px) { .hero { padding: 52px 20px 60px; } .hero-stats { gap: 28px; } .header-tag { display: none; } .products-grid { grid-template-columns: 1fr; } .pros-cons { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#" class="logo-wrap">
+      <img class="logo-img" src="images/shenybgr.png" alt="ShenyFinds" style="filter: brightness(0) invert(1);">
+      <span class="logo-text">Sheny<span>Finds</span></span>
+    </a>
+    <div class="header-right">
+      <span class="header-tag">✦ Curated Picks</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <img class="hero-logo-big" src="images/shenybgr.png" alt="ShenyFinds" />
+    <div class="hero-badge">✦ Amazon Affiliate Store</div>
+    <h1>Things I Actually <em>Love</em><br>&amp; Think You Will Too</h1>
+    <p>No fluff. Just honest picks, real pros &amp; cons, and direct links — so you can shop smarter, not harder.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num" id="totalCount">—</span><span class="stat-label">Products</span></div>
+      <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Honest</span></div>
+      <div class="stat"><span class="stat-num">⭐ 4.5+</span><span class="stat-label">Avg Rating</span></div>
+    </div>
+  </section>
+
+  <div class="filters-wrap">
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="beauty">💄 Beauty</button>
+      <button class="filter-btn" data-filter="fashion">👗 Clothes</button>
+      <button class="filter-btn" data-filter="toys">🧸 Toys</button>
+      <button class="filter-btn" data-filter="games">🎮 Games</button>
+      <button class="filter-btn" data-filter="tech">🎧 Tech</button>
+      <button class="filter-btn" data-filter="kitchen">🫖 Kitchen</button>
+      <button class="filter-btn" data-filter="home">🏠 Home</button>
+      <button class="filter-btn" data-filter="fitness">🏋️ Fitness</button>
+      <button class="filter-btn" data-filter="books">📚 Books</button>
+      <button class="filter-btn" data-filter="sports">⚽ Sports</button>
+      <button class="filter-btn" data-filter="food">🍫 Food</button>
+      <button class="filter-btn" data-filter="baby">👶 Baby</button>
+      <button class="filter-btn" data-filter="pets">🐾 Pets</button>
+      <button class="filter-btn" data-filter="stationery">✏️ Stationery</button>
+      <button class="filter-btn" data-filter="health">💊 Health</button>
+      <button class="filter-btn" data-filter="travel">✈️ Travel</button>
+      <button class="filter-btn" data-filter="car">🚗 Automotive</button>
+      <button class="filter-btn" data-filter="jewelry">💍 Jewelry</button>
+      <button class="filter-btn" data-filter="other">📦 Other</button>
+    </div>
+  </div>
+
+  <main class="catalog-section">
+    <div class="section-header">
+      <h2 class="section-title">My Picks</h2>
+      <span class="product-count" id="count">loading…</span>
+    </div>
+    <div class="products-grid" id="grid">
+      <div class="loading-bar">
+        <div class="spinner"></div>
+        Loading products…
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <img class="footer-logo-img" src="images/shenybgr.png" alt="ShenyFinds">
+    <p>Curated with love from my personal experience. Every product here is something I genuinely recommend.</p>
+    <div class="affiliate-notice">ⓘ As an Amazon Associate, I earn from qualifying purchases at no extra cost to you. Prices may vary.</div>
+  </footer>
+
+  <script>
+    // ════════════════════════════════════════════════════════════
+    // 🔧 STEP 1: Apna Google Sheets ID yahan paste karo
+    //    Sheet URL: https://docs.google.com/spreadsheets/d/XXXXXXX/edit
+    //    XXXXXXX wala part copy karke neeche paste karo
+    // ════════════════════════════════════════════════════════════
+    const SHEET_ID = '1E-J-aLXUXmlS6p9Oelshtk0X0jnBnx020c5ytGGavhQ';
+    // ════════════════════════════════════════════════════════════
+
+    const BADGE_CLASS = { 'Top Pick': 'badge-top', 'Best Deal': 'badge-deal', 'New': 'badge-new' };
+    const CAT_EMOJI   = { beauty:'💄', kitchen:'🫖', tech:'🎧', home:'🕯️', fitness:'🏋️' };
+    let currentFilter = 'all';
+
+    async function fetchProducts() {
+      if (SHEET_ID === 'YOUR_GOOGLE_SHEET_ID_HERE') {
+        showSetupError();
+        return;
+      }
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json`;
+      try {
+        const res = await fetch(url);
+        const text = await res.text();
+        // Google wraps response - strip it
+        const start = text.indexOf('{');
+        const end = text.lastIndexOf('}') + 1;
+        const json = JSON.parse(text.substring(start, end));
+        const rows = json.table.rows || [];
+        const cols = json.table.cols.map(c => (c.label || '').toLowerCase().trim());
+        
+        const products = rows.map(row => {
+          const get = (colName) => {
+            const i = cols.indexOf(colName);
+            return i >= 0 && row.c[i] ? (row.c[i].v || '') : '';
+          };
+          return {
+            name:    get('name') || 'Product',
+            link:    get('link') || '#',
+            photo:   get('photo') || '',
+            cat:     (get('category') || 'other').toLowerCase(),
+            badge:   get('badge') || 'none',
+            desc:    get('desc') || 'Curated pick — click below to explore on Amazon.',
+            pros:    get('pros') || 'Hand-picked,Trusted link',
+            cons:    get('cons') || 'Check reviews,Compare prices',
+            rating:  get('rating') || '4.5',
+            reviews: get('reviews') || '',
+            price:   get('price') || '',
+          };
+        }).filter(p => p.link && p.link !== '#');
+        renderCards(products);
+      } catch (err) {
+        console.error(err);
+        showSetupError();
+      }
+    }
+
+    function showSetupError() {
+      document.getElementById('grid').innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon">⚙️</div>
+          <h3>One-time Setup Needed</h3>
+          <p>Google Sheet ID set nahi hai abhi. Instructions ke liye SETUP-GUIDE.txt file dekho.</p>
+        </div>`;
+      document.getElementById('count').textContent = 'setup needed';
+      document.getElementById('totalCount').textContent = '0';
+    }
+
+    function renderCards(products) {
+      const grid = document.getElementById('grid');
+      if (products.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">🌿</div>
+            <h3>No Products Yet</h3>
+            <p>Add-product page se apne pehle products add karo!</p>
+            <a href="add-product.html">Add First Product</a>
+          </div>`;
+        document.getElementById('count').textContent = '0 products';
+        document.getElementById('totalCount').textContent = '0';
+        return;
+      }
+
+      grid.innerHTML = products.map((p, i) => {
+        const badgeHTML = (p.badge && p.badge !== 'none')
+          ? `<span class="card-badge ${BADGE_CLASS[p.badge] || 'badge-new'}">${p.badge}</span>` : '';
+        const imgHTML = p.photo
+          ? `<img src="${p.photo}" alt="${p.name}" onerror="this.style.display='none'" />`
+          : (CAT_EMOJI[p.cat] || '📦');
+        const prosList = p.pros.split(',').map(x => `<li>${x.trim()}</li>`).join('');
+        const consList = p.cons.split(',').map(x => `<li>${x.trim()}</li>`).join('');
+        const starsN = Math.min(Math.max(Math.round(parseFloat(p.rating)), 1), 5);
+        const stars = '★'.repeat(starsN) + '☆'.repeat(5 - starsN);
+        return `
+          <article class="product-card" data-category="${p.cat}" style="animation-delay:${i*0.06}s">
+            ${badgeHTML}
+            <div class="card-img">${imgHTML}</div>
+            <div class="card-body">
+              <span class="card-category">${p.cat.charAt(0).toUpperCase() + p.cat.slice(1)}</span>
+              <h3 class="card-title">${p.name}</h3>
+              <p class="card-desc">${p.desc}</p>
+              <div class="pros-cons">
+                <div class="pros"><div class="pros-label">Pros</div><ul>${prosList}</ul></div>
+                <div class="cons"><div class="cons-label">Cons</div><ul>${consList}</ul></div>
+              </div>
+              <div class="rating">
+                <span class="stars">${stars}</span>
+                <span class="rating-text">${p.rating}${p.reviews ? ' · ' + p.reviews : ''}</span>
+              </div>
+              ${p.price ? `<div class="card-price">${p.price} <span class="price-note">check current price</span></div>` : ''}
+              <a href="${p.link}" class="buy-btn" rel="sponsored noopener" target="_blank">Buy on Amazon</a>
+            </div>
+          </article>`;
+      }).join('');
+
+      document.getElementById('totalCount').textContent = products.length;
+      updateCount();
+    }
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    function updateCount() {
+      const cards = document.querySelectorAll('.product-card');
+      let visible = 0;
+      cards.forEach(card => {
+        const match = currentFilter === 'all' || card.dataset.category === currentFilter;
+        card.classList.toggle('hidden', !match);
+        if (match) visible++;
+      });
+      document.getElementById('count').textContent = visible + ' product' + (visible !== 1 ? 's' : '');
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        updateCount();
+      });
+    });
+
+    fetchProducts();
+  </script>
+</body>
+</html>

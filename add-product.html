@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShenyFinds – Add Product</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #f5f0eb; --forest: #1e4035; --forest2: #2a5447; --sage: #4a7c68; --mint: #7fb5a0; --peach: #f2a07a; --coral: #e8705a; --ink: #1a2820; --muted: #6e8a7e; --card: #ffffff; --shadow: 0 4px 28px rgba(30,64,53,0.10); --r: 18px; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; }
+
+    .pw-overlay { position: fixed; inset: 0; background: var(--forest); z-index: 9999; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 20px; }
+    .pw-overlay h2 { font-family: 'Cormorant Garamond', serif; color: #fff; font-size: 2rem; }
+    .pw-overlay p { color: var(--mint); font-size: 0.85rem; }
+    .pw-input { background: rgba(255,255,255,0.1); border: 1.5px solid rgba(127,181,160,0.4); color: #fff; font-family: 'Outfit', sans-serif; font-size: 1rem; padding: 14px 20px; border-radius: 12px; width: 280px; outline: none; text-align: center; letter-spacing: 4px; }
+    .pw-input::placeholder { letter-spacing: 0; color: rgba(255,255,255,0.3); }
+    .pw-btn { background: var(--mint); color: var(--forest); font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; border: none; border-radius: 100px; padding: 13px 32px; cursor: pointer; }
+    .pw-btn:hover { background: var(--peach); }
+    .pw-error { color: var(--coral); font-size: 0.8rem; display: none; }
+    .pw-error.show { display: block; }
+
+    header { background: var(--forest); position: sticky; top: 0; z-index: 100; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; height: 70px; box-shadow: 0 3px 24px rgba(0,0,0,0.22); }
+    .logo-wrap { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-img { height: 52px; width: 52px; object-fit: contain; opacity: 0.92; }
+    .logo-text { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; color: #fff; }
+    .logo-text span { color: var(--mint); font-style: italic; }
+    .back-btn { display: inline-flex; align-items: center; gap: 6px; background: rgba(127,181,160,0.15); border: 1px solid rgba(127,181,160,0.3); color: var(--mint); font-family: 'Outfit', sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; padding: 7px 16px; border-radius: 100px; text-decoration: none; transition: all 0.22s; }
+    .back-btn:hover { background: rgba(127,181,160,0.28); color: #fff; }
+
+    .page-hero { background: linear-gradient(150deg, var(--forest) 0%, var(--forest2) 45%, #1a5c44 100%); padding: 52px 24px 58px; text-align: center; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(127,181,160,0.18); border: 1px solid rgba(127,181,160,0.35); color: var(--mint); font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; padding: 6px 16px; border-radius: 100px; margin-bottom: 18px; }
+    .page-hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 5vw, 3.2rem); color: #fff; line-height: 1.15; margin-bottom: 12px; }
+    .page-hero h1 em { font-style: italic; color: var(--peach); }
+    .page-hero p { color: rgba(255,255,255,0.65); font-size: 0.92rem; max-width: 420px; margin: 0 auto; font-weight: 300; line-height: 1.75; }
+
+    .page-wrap { max-width: 520px; margin: 0 auto; padding: 40px 20px 80px; }
+
+    .form-card { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; }
+    .form-card::before { content: ''; display: block; height: 4px; background: linear-gradient(90deg, var(--forest), var(--sage), var(--mint), var(--peach)); }
+    .form-inner { padding: 32px 28px 36px; display: flex; flex-direction: column; gap: 24px; }
+
+    .field-label { font-size: 0.82rem; font-weight: 600; color: var(--forest); margin-bottom: 8px; display: block; }
+    .field-label .req { color: var(--coral); }
+    .field-label .hint { font-weight: 300; color: var(--muted); font-size: 0.74rem; margin-left: 6px; }
+
+    /* PHOTO UPLOAD */
+    .upload-area { border: 2px dashed rgba(74,124,104,0.35); border-radius: 14px; background: linear-gradient(135deg, #f0faf6, #fff8f4); overflow: hidden; }
+    .upload-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 32px 20px; cursor: pointer; position: relative; }
+    .upload-btn input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+    .upload-icon { font-size: 2.5rem; }
+    .upload-text { font-size: 0.9rem; font-weight: 600; color: var(--forest); }
+    .upload-sub { font-size: 0.75rem; color: var(--muted); }
+    .photo-preview { display: none; aspect-ratio: 4/3; max-height: 220px; position: relative; }
+    .photo-preview img { width: 100%; height: 100%; object-fit: cover; }
+    .change-photo { position: absolute; bottom: 10px; right: 10px; background: rgba(30,64,53,0.85); color: #fff; border: none; border-radius: 100px; padding: 6px 14px; font-family: 'Outfit', sans-serif; font-size: 0.72rem; font-weight: 600; cursor: pointer; }
+
+    /* uploading */
+    .uploading { display: none; align-items: center; justify-content: center; gap: 10px; padding: 28px; color: var(--sage); font-size: 0.88rem; font-weight: 500; }
+    .spinner { width: 20px; height: 20px; border: 2.5px solid rgba(74,124,104,0.2); border-top-color: var(--sage); border-radius: 50%; animation: spin 0.75s linear infinite; flex-shrink: 0; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    input[type="url"] { width: 100%; background: #f9f6f2; border: 1.5px solid rgba(74,124,104,0.2); border-radius: 11px; padding: 13px 16px; color: var(--ink); font-family: 'Outfit', sans-serif; font-size: 0.9rem; outline: none; transition: all 0.22s; }
+    input[type="url"]:focus { border-color: var(--sage); background: #fff; box-shadow: 0 0 0 3px rgba(74,124,104,0.1); }
+    input::placeholder { color: #aabfb8; }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill-input { display: none; }
+    .pill-label { border: 1.5px solid rgba(74,124,104,0.3); background: transparent; color: var(--muted); font-family: 'Outfit', sans-serif; font-size: 0.8rem; font-weight: 500; padding: 8px 18px; border-radius: 100px; cursor: pointer; transition: all 0.2s; user-select: none; }
+    .pill-label:hover { border-color: var(--sage); color: var(--sage); background: rgba(74,124,104,0.06); }
+    .pill-input:checked + .pill-label { background: var(--forest); border-color: var(--forest); color: #fff; }
+
+    .submit-btn { width: 100%; background: linear-gradient(135deg, var(--forest), var(--forest2)); color: #fff; border: none; border-radius: 12px; padding: 16px; font-family: 'Outfit', sans-serif; font-size: 0.88rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: all 0.22s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .submit-btn:hover:not(:disabled) { background: linear-gradient(135deg, var(--sage), var(--forest)); box-shadow: 0 8px 28px rgba(30,64,53,0.35); transform: translateY(-1px); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* SUCCESS */
+    .success-box { display: none; background: #eef7f2; border: 1.5px solid rgba(42,122,94,0.3); border-radius: 14px; padding: 24px; text-align: center; margin-top: 20px; }
+    .success-icon { font-size: 2.5rem; margin-bottom: 10px; }
+    .success-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--forest); margin-bottom: 6px; }
+    .success-sub { color: var(--muted); font-size: 0.82rem; margin-bottom: 18px; }
+    .add-another-btn { background: var(--forest); color: #fff; border: none; border-radius: 100px; padding: 11px 28px; font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+    .add-another-btn:hover { background: var(--sage); }
+
+    .toast { position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(120px); background: var(--coral); color: #fff; font-family: 'Outfit', sans-serif; font-size: 0.85rem; font-weight: 500; padding: 14px 28px; border-radius: 100px; box-shadow: 0 8px 28px rgba(232,112,90,0.4); z-index: 999; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); white-space: nowrap; }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    footer { background: var(--forest); color: rgba(255,255,255,0.6); text-align: center; padding: 32px 24px; font-size: 0.78rem; }
+    .footer-logo-img { height: 52px; filter: brightness(0) invert(1); opacity: 0.8; margin-bottom: 8px; }
+
+    @media (max-width: 520px) { .form-inner { padding: 24px 18px 28px; } }
+  </style>
+</head>
+<body>
+
+<div class="pw-overlay" id="pwOverlay">
+  <h2>🔐 Admin Panel</h2>
+  <p>Password enter karo store manage karne ke liye</p>
+  <input type="password" class="pw-input" id="pwInput" placeholder="Password" onkeydown="if(event.key==='Enter') checkPw()" />
+  <button class="pw-btn" onclick="checkPw()">Enter →</button>
+  <span class="pw-error" id="pwError">❌ Wrong password, try again</span>
+</div>
+
+<header>
+  <a href="index.html" class="logo-wrap">
+    <img class="logo-img" src="images/shenybgr.png" alt="ShenyFinds" style="filter:brightness(0) invert(1);">
+    <span class="logo-text">Sheny<span>Finds</span></span>
+  </a>
+  <a href="index.html" class="back-btn">← Back to Store</a>
+</header>
+
+<div class="page-hero">
+  <div class="hero-badge">📦 Product Manager</div>
+  <h1>Add a New <em>Pick</em></h1>
+  <p>Photo lo → Link daalo → Category chuno → Submit! ✅</p>
+</div>
+
+<div class="page-wrap">
+  <div class="form-card">
+    <div class="form-inner">
+
+      <!-- PHOTO -->
+      <div>
+        <span class="field-label">Product Photo <span class="req">*</span> <span class="hint">— phone se choose karo</span></span>
+        <div class="upload-area">
+          <!-- Upload button -->
+          <div class="upload-btn" id="uploadBtn">
+            <input type="file" id="photoFile" accept="image/*" onchange="handlePhoto(this)" />
+            <div class="upload-icon">📸</div>
+            <div class="upload-text">Photo choose karo</div>
+            <div class="upload-sub">Phone gallery ya camera se</div>
+          </div>
+          <!-- Uploading -->
+          <div class="uploading" id="uploadingDiv">
+            <div class="spinner"></div> Upload ho raha hai…
+          </div>
+          <!-- Preview -->
+          <div class="photo-preview" id="photoPreview">
+            <img id="previewImg" src="" alt="" />
+            <button class="change-photo" onclick="resetPhoto()">✕ Change</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AMAZON LINK -->
+      <div>
+        <span class="field-label">Amazon Affiliate Link <span class="req">*</span></span>
+        <input type="url" id="pLink" placeholder="https://www.amazon.com/dp/XXXXXXXX?tag=YOUR_TAG" />
+      </div>
+
+      <!-- CATEGORY -->
+      <div>
+        <span class="field-label">Category <span class="req">*</span></span>
+        <div class="pills">
+          <input class="pill-input" type="radio" name="cat" id="cat-beauty" value="beauty" />
+          <label class="pill-label" for="cat-beauty">💄 Beauty</label>
+          <input class="pill-input" type="radio" name="cat" id="cat-fashion" value="fashion" />
+          <label class="pill-label" for="cat-fashion">👗 Clothes</label>
+          <input class="pill-input" type="radio" name="cat" id="cat-toys" value="toys" />
+          <label class="pill-label" for="cat-toys">🧸 Toys</label>
+          <input class="pill-input" type="radio" name="cat" id="cat-games" value="games" />
+          <label class="pill-label" for="cat-games">🎮 Games</label>
+          <input class="pill-input" type="radio" name="cat" id="cat-tech" value="tech" />
+          <label class="pill-label" for="cat-tech">🎧 Tech</label>
+          <input class="pill-input" type="radio" name="cat" id="cat-kitchen" value="kitchen" />
+          <label class="pill-label" for="cat-kitchen">🫖 Kitchen</label>
+          <input class="pill-input" type="radio" name="cat" id="cat-home" value="home" />
+          <label class="pill-label" for="cat-home">🏠 Home</label>
+          <input class="pill-input" type="radio" name="cat" id="cat-fitness" value="fitness" />
+          <label class="pill-label" for="cat-fitness">🏋️ Fitness</label>
+          <input class="pill-input" type="radio" name="cat" id="cat-books" value="books" />
+          <label class="pill-label" for="cat-books">📚 Books</label>
+          <input class="pill-input" type="radio" name="cat" id="cat-sports" value="sports" />
+          <label class="pill-label" for="cat-sports">⚽ Sports</label>
+          <input class="pill-input" type="radio" name="cat" id="cat-food" value="food" />
+          <label class="pill-label" for="cat-food">🍫 Food</label>
+          <input class="pill-input" type="radio" name="cat" id="cat-baby" value="baby" />
+          <label class="pill-label" for="cat-baby">👶 Baby</label>
+          <input class="pill-input" type="radio" name="cat" id="cat-pets" value="pets" />
+          <label class="pill-label" for="cat-pets">🐾 Pets</label>
+          <input class="pill-input" type="radio" name="cat" id="cat-stationery" value="stationery" />
+          <label class="pill-label" for="cat-stationery">✏️ Stationery</label>
+          <input class="pill-input" type="radio" name="cat" id="cat-health" value="health" />
+          <label class="pill-label" for="cat-health">💊 Health</label>
+          <input class="pill-input" type="radio" name="cat" id="cat-travel" value="travel" />
+          <label class="pill-label" for="cat-travel">✈️ Travel</label>
+          <input class="pill-input" type="radio" name="cat" id="cat-car" value="car" />
+          <label class="pill-label" for="cat-car">🚗 Automotive</label>
+          <input class="pill-input" type="radio" name="cat" id="cat-jewelry" value="jewelry" />
+          <label class="pill-label" for="cat-jewelry">💍 Jewelry</label>
+          <input class="pill-input" type="radio" name="cat" id="cat-other" value="other" />
+          <label class="pill-label" for="cat-other">📦 Other</label>
+        </div>
+      </div>
+
+      <button class="submit-btn" id="submitBtn" onclick="submitProduct()">
+        🚀 Add to Store
+      </button>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-box" id="successBox">
+    <div class="success-icon">🎉</div>
+    <div class="success-title">Product Live Ho Gaya!</div>
+    <div class="success-sub">Aapka product ShenyFinds store pe show ho raha hai!</div>
+    <button class="add-another-btn" onclick="resetAll()">+ Aur Product Add Karo</button>
+  </div>
+</div>
+
+<footer>
+  <img class="footer-logo-img" src="images/shenybgr.png" alt="ShenyFinds" />
+  <p>ShenyFinds Admin Panel</p>
+</footer>
+
+<div class="toast" id="toast">❌ Kuch galat hua, dobara try karo!</div>
+
+<script>
+  const ADMIN_PASSWORD = '191226';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwjGfXWacmKfqrmMbyMQwBQiChc2cIJvL2pO1E3_LI80ZCeXSeOduJC2Xe_Ph-5Ukjr5A/exec';
+  const IMGBB_KEY = 'f1ec14fa6dbe21ad29dcb17ea5192f5c';
+
+  let uploadedPhotoUrl = '';
+
+  function checkPw() {
+    if (document.getElementById('pwInput').value === ADMIN_PASSWORD) {
+      document.getElementById('pwOverlay').style.display = 'none';
+      sessionStorage.setItem('sheny_admin', '1');
+    } else {
+      document.getElementById('pwError').classList.add('show');
+      document.getElementById('pwInput').value = '';
+    }
+  }
+  if (sessionStorage.getItem('sheny_admin') === '1') {
+    document.getElementById('pwOverlay').style.display = 'none';
+  }
+
+  async function handlePhoto(input) {
+    const file = input.files[0];
+    if (!file) return;
+
+    document.getElementById('uploadBtn').style.display = 'none';
+    document.getElementById('uploadingDiv').style.display = 'flex';
+    uploadedPhotoUrl = '';
+
+    try {
+      const formData = new FormData();
+      formData.append('image', file);
+      const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_KEY}`, { method: 'POST', body: formData });
+      const data = await res.json();
+
+      if (data.success) {
+        uploadedPhotoUrl = data.data.url;
+        document.getElementById('uploadingDiv').style.display = 'none';
+        document.getElementById('previewImg').src = uploadedPhotoUrl;
+        document.getElementById('photoPreview').style.display = 'block';
+      } else { throw new Error(); }
+    } catch {
+      document.getElementById('uploadingDiv').style.display = 'none';
+      document.getElementById('uploadBtn').style.display = 'flex';
+      alert('Photo upload fail hua! Internet check karo aur dobara try karo.');
+    }
+  }
+
+  function resetPhoto() {
+    uploadedPhotoUrl = '';
+    document.getElementById('photoPreview').style.display = 'none';
+    document.getElementById('uploadBtn').style.display = 'flex';
+    document.getElementById('photoFile').value = '';
+  }
+
+  async function submitProduct() {
+    const link = document.getElementById('pLink').value.trim();
+    const cat  = (document.querySelector('input[name="cat"]:checked') || {}).value || '';
+
+    if (!uploadedPhotoUrl) { alert('Pehle photo upload karo!'); return; }
+    if (!link) { alert('Amazon link daalo!'); return; }
+    if (!cat)  { alert('Category select karo!'); return; }
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = '⏳ Adding...';
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: 'Product', link, photo: uploadedPhotoUrl, cat, badge: 'none', desc: '', pros: '', cons: '', rating: '4.5', reviews: '', price: '' })
+      });
+
+      // no-cors me response nahi milta, so assume success
+      document.getElementById('successBox').style.display = 'block';
+      document.getElementById('successBox').scrollIntoView({ behavior: 'smooth' });
+      btn.disabled = false;
+      btn.innerHTML = '🚀 Add to Store';
+    } catch {
+      btn.disabled = false;
+      btn.innerHTML = '🚀 Add to Store';
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3000);
+    }
+  }
+
+  function resetAll() {
+    resetPhoto();
+    document.getElementById('pLink').value = '';
+    document.querySelectorAll('input[name="cat"]').forEach(r => r.checked = false);
+    document.getElementById('successBox').style.display = 'none';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
